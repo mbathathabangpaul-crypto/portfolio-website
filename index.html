@@ -1,56 +1,54 @@
-
 <!doctype html>
 <html lang="en" data-theme="dark">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <meta
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
         name="description"
         content="Thabang Paul Mbatha is a Junior Data Engineer at Mukuru, focused on Python, SQL, AWS, Snowflake, ETL and practical data platforms."
     />
-
-    <meta name="theme-color" content="#090d18" />
-
-    <title>Thabang Paul Mbatha | Junior Data Engineer at Mukuru</title>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <link
+        <meta name="theme-color" content="#090d18" />
+        <title>Thabang Paul Mbatha | Junior Data Engineer at Mukuru</title>
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         rel="stylesheet"
     />
-
-    <!-- Main Stylesheet -->
-    <link
+        <!-- Main Stylesheet -->
+        <link
         rel="stylesheet"
         href="./src/styling_main_page.css"
     />
-
-    <!-- Main JavaScript -->
-    <script
+        <!-- Main JavaScript -->
+        <script
         src="./src/main_page.js"
         defer
     ></script>
-
-</head>
+    </head>
 </html>
-
-  <body>
+<body>
+    <!-- Accessibility: Allows keyboard users to skip navigation and jump directly to the main content -->
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="ambient ambient-one" aria-hidden="true"></div>
-    <div class="ambient ambient-two" aria-hidden="true"></div>
-    <div class="scroll-progress" id="progressBar" aria-hidden="true"></div>
-
+    <!-- Decorative background elements used for visual depth. -->
+    <div class="ambient ambient-one" aria-hidden="true">
+    </div>
+    <div class="ambient ambient-two" aria-hidden="true">
+    </div>
+    <!-- Visual scroll indicator showing the user's reading progress through the page -->
+    <div class="scroll-progress" id="progressBar" aria-hidden="true">
+    </div>
     <header class="site-header">
-      <nav class="navbar container" aria-label="Main navigation">
-        <a class="brand" href="#home" aria-label="Thabang Mbatha home"
-          ><span class="brand-mark" aria-hidden="true">TM</span
-          ><span>Thabang Mbatha<span class="brand-dot">.</span></span></a
-        >
-        <button
+        <!-- Primary navigation with an accessible label -->
+        <nav class="navbar container" aria-label="Main navigation">
+            <!-- Brand identity linking back to the homepage -->
+            <a class="brand" href="#home" aria-label="Thabang Mbatha home"
+          > <span class="brand-mark" aria-hidden="true">TM</span> > <span>Thabang Mbatha<span class="brand-dot">.</span></span> </a>
+            >
+            <!-- Mobile navigation toggle.
+         Controls the navigation panel and exposes its expanded state to assistive technology. -->
+            <button
           class="menu-toggle"
           id="menuBtn"
           type="button"
@@ -58,88 +56,86 @@
           aria-controls="navLinks"
           aria-expanded="false"
         >
-          <span></span><span></span><span></span>
-        </button>
-        <div class="nav-panel" id="navPanel">
-          <ul class="nav-links" id="navLinks">
-            <li><a href="#about">About</a></li>
-            <li><a href="#journey">Journey</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#credentials">Credentials</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-          <button
+                <span>
+                </span>
+                <span>
+                </span>
+                <span>
+                </span>
+            </button>
+            <!-- Navigation panel containing section links and theme controls -->
+            <div class="nav-panel" id="navPanel">
+                <!-- Links to the main sections of the portfolio -->
+                <ul class="nav-links" id="navLinks">
+                    <li>
+                        <a href="#about">About</a>
+                    </li>
+                    <li>
+                        <a href="#journey">Journey</a>
+                    </li>
+                    <li>
+                        <a href="#skills">Skills</a>
+                    </li>
+                    <li>
+                        <a href="#projects">Projects</a>
+                    </li>
+                    <li>
+                        <a href="#credentials">Credentials</a>
+                    </li>
+                    <li>
+                        <a href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <!-- Theme toggle for switching between light and dark appearance -->
+                <button
             class="theme-toggle"
             id="themeToggle"
             type="button"
             aria-label="Switch to light mode"
             title="Switch theme"
-          >
-            ☼
-          </button>
-        </div>
-      </nav>
+          > ☼ </button>
+            </div>
+        </nav>
     </header>
-
     <main id="main">
-      <section class="hero section" id="home">
-        <div class="container hero-grid">
-          <div class="hero-copy reveal">
-            <p class="eyebrow">
-              <span class="status-dot"></span> JUNIOR DATA ENGINEER · MUKURU
-            </p>
-            <h1>Hi, I'm <span>Thabang</span><br />Paul Mbatha.</h1>
-            <p class="hero-role">
-              Junior Data Engineer at Mukuru <span class="role-divider">|</span>
-              <span id="typing">Python · SQL · AWS · Snowflake</span>
-            </p>
-            <p class="hero-description">
-              I work in data engineering at Mukuru and continue to strengthen my
-              practical skills through hands-on projects involving Python, SQL,
-              AWS, Snowflake and analytics. I enjoy turning raw data into
-              reliable, useful information for business decisions.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#projects"
-                >Explore my projects <span aria-hidden="true">↗</span></a
-              >
-              <a
-                class="button button-secondary"
-                href="./src/assets/Thabang_Mbatha_CV.pdf"
-                download
-                >Download My CV <span aria-hidden="true">↓</span></a
-              >
-              <a
-                class="button button-secondary"
-                href="https://www.linkedin.com/in/thabang-mbatha-805040273/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >LinkedIn <span aria-hidden="true">↗</span></a
-              >
-            </div>
-            <div class="hero-facts" aria-label="Professional highlights">
-              <div>
-                <strong>NQF Level 6</strong><span>Software Engineering</span>
-              </div>
-              <div>
-                <strong>1,000</strong
-                ><span>Simulated transactions processed</span>
-              </div>
-              <div>
-                <strong>ETL · Pipelines</strong
-                ><span>Areas of technical focus</span>
-              </div>
-            </div>
-          </div>
-          <div
+        <!-- Hero section: Introduces the portfolio owner, professional role and technical focus -->
+        <section class="hero section" id="home">
+            <div class="container hero-grid">
+                <!-- Main introduction and professional summary -->
+                <div class="hero-copy reveal">
+                    <!-- Current professional position and organisation -->
+                    <p class="eyebrow"> <span class="status-dot"></span> JUNIOR DATA ENGINEER · MUKURU </p>
+                    <!-- Primary portfolio heading -->
+                    <h1>Hi, I'm <span>Thabang</span><br />Paul Mbatha.</h1>
+                    <!-- Professional role and dynamically displayed technical skills -->
+                    <p class="hero-role"> Junior Data Engineer at Mukuru <span class="role-divider">|</span> <span id="typing">Python · SQL · AWS · Snowflake</span> </p>
+                    <!-- Brief professional introduction highlighting experience and interests -->
+                    <p class="hero-description"> I work in data engineering at Mukuru and continue to strengthen my practical skills through hands-on projects involving Python, SQL, AWS, Snowflake and analytics. I enjoy turning raw data into reliable, useful information for business decisions. </p>
+                    <!-- Primary actions for exploring projects, downloading the CV and viewing LinkedIn -->
+                    <div class="hero-actions"> <a class="button button-primary" href="#projects" >Explore my projects <span aria-hidden="true">↗</span></a> > <a class="button button-secondary" href="./src/assets/Thabang_Mbatha_CV.pdf" download >Download My CV <span aria-hidden="true">↓</span></a> > <a class="button button-secondary" href="https://www.linkedin.com/in/thabang-mbatha-805040273/" target="_blank" rel="noopener noreferrer" >LinkedIn <span aria-hidden="true">↗</span></a> > </div>
+                    <!-- Key professional and technical highlights -->
+                    <div class="hero-facts" aria-label="Professional highlights">
+                        <div>
+                            <strong>NQF Level 6</strong>
+                            <span>Software Engineering</span>
+                        </div>
+                        <div> <strong>1,000</strong> > <span>Simulated transactions processed</span> </div>
+                        <div> <strong>ETL · Pipelines</strong> > <span>Areas of technical focus</span> </div>
+                    </div>
+                </div>
+                <!-- Visual introduction featuring the portfolio owner's portrait -->
+                <div
             class="hero-visual reveal"
             aria-label="Portrait of Thabang Paul Mbatha"
           >
-            <div class="visual-orbit orbit-one"></div>
-            <div class="visual-orbit orbit-two"></div>
-            <div class="portrait-frame">
-              <img
+                    <!-- Decorative orbit elements surrounding the portrait -->
+                    <div class="visual-orbit orbit-one">
+                    </div>
+                    <div class="visual-orbit orbit-two">
+                    </div>
+                    <!-- Profile image with a fallback displaying initials if the image fails to load -->
+                    <div class="portrait-frame">
+                        <img
                 src="./src/images/profile.jpg"
                 alt="Thabang Paul Mbatha"
                 class="portrait"
@@ -147,618 +143,347 @@
                   this.style.display = 'none';
                   this.parentElement.classList.add('portrait-fallback');
                 "
-              /><span class="portrait-initials" aria-hidden="true">TM</span>
+              />
+                        <span class="portrait-initials" aria-hidden="true">TM</span>
+                    </div>
+                    <!-- Decorative technical information cards -->
+                    <div class="floating-chip chip-top"> <span class="chip-icon">⌘</span> > <span > <b>Data pipelines</b> > <small>Extract · Transform · Load</small> </span > </div>
+                    <div class="floating-chip chip-bottom"> <span class="chip-icon chip-green">↗</span> > <span > <b>Always learning</b> > <small>Build · Test · Improve</small> </span > </div>
+                    <!-- Visual caption reinforcing the portfolio's technical theme -->
+                    <div class="visual-caption"> DATA ENGINEERING <span>IN PRACTICE</span> </div>
+                </div>
             </div>
-            <div class="floating-chip chip-top">
-              <span class="chip-icon">⌘</span
-              ><span
-                ><b>Data pipelines</b
-                ><small>Extract · Transform · Load</small></span
-              >
+        </section>
+        <!-- About section: Introduces the portfolio owner's education, current role and technical interests -->
+        <section class="section section-muted" id="about">
+            <div class="container two-column">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">ABOUT ME</p>
+                    <h2> Engineering with purpose.<br /> <span>Driven by data.</span> </h2>
+                </div>
+                <div class="about-copy reveal">
+                    <p> I am a Software Engineering graduate from WeThinkCode (NQF Level 6), currently working as a Junior Data Engineer at Mukuru. </p>
+                    <p> My focus is on building reliable data solutions through Python, SQL, ETL/ELT pipelines, AWS and Snowflake. I enjoy understanding how data moves, transforms and becomes valuable for business decision-making. </p>
+                    <a class="text-link" href="#projects"> Explore my work <span aria-hidden="true">→</span> </a>
+                </div>
             </div>
-            <div class="floating-chip chip-bottom">
-              <span class="chip-icon chip-green">↗</span
-              ><span
-                ><b>Always learning</b
-                ><small>Build · Test · Improve</small></span
-              >
-            </div>
-            <div class="visual-caption">
-              DATA ENGINEERING <span>IN PRACTICE</span>
-            </div>
-          </div>
-        </div>
-      </section>
-<section class="section section-muted" id="about">
-  <div class="container two-column">
-
-    <div class="section-heading reveal">
-      <p class="eyebrow">ABOUT ME</p>
-      <h2>
-        Engineering with purpose.<br />
-        <span>Driven by data.</span>
-      </h2>
-    </div>
-
-    <div class="about-copy reveal">
-      <p>
-        I am a Software Engineering graduate from WeThinkCode
-        (NQF Level 6), currently working as a Junior Data Engineer
-        at Mukuru.
-      </p>
-
-      <p>
-        My focus is on building reliable data solutions through
-        Python, SQL, ETL/ELT pipelines, AWS and Snowflake. I enjoy
-        understanding how data moves, transforms and becomes
-        valuable for business decision-making.
-      </p>
-
-      <a class="text-link" href="#projects">
-        Explore my work <span aria-hidden="true">→</span>
-      </a>
-    </div>
-
-  </div>
-</section>
-
-      <section class="section section-muted" id="skills">
-        <div class="container">
-          <div class="section-heading centered reveal">
-            <p class="eyebrow">03 / TECHNICAL TOOLKIT</p>
-            <h2>Tools I use to <span>build and learn.</span></h2>
-            <p>
-              A practical toolkit that I continue to develop through hands-on
-              projects and study.
-            </p>
-          </div>
-
-          <div class="skills-grid">
-            <!-- PYTHON -->
-            <article class="skill-card skill-python reveal">
-              <img
+        </section>
+        <section class="section section-muted" id="skills">
+            <div class="container">
+                <!-- Section heading and professional positioning -->
+                <div class="section-heading centered reveal">
+                    <p class="eyebrow">03 / TECHNICAL TOOLKIT</p>
+                    <h2>Tools I use to <span>build and learn.</span></h2>
+                    <p> A practical toolkit that I continue to develop through hands-on projects and study. </p>
+                </div>
+                <div class="skills-grid">
+                    <!-- PYTHON -->
+                    <article class="skill-card skill-python reveal">
+                        <img
                 class="skill-logo"
                 src="./src/images/logos/python.svg"
                 alt="Python logo"
                 loading="lazy"
               />
-              <p class="skill-category">PROGRAMMING</p>
-              <h3>Python</h3>
-              <p>
-                Data generation, processing, automation and pipeline
-                development.
-              </p>
-              <span class="skill-level">DATA WORKFLOWS</span>
-            </article>
-
-            <!-- SQL -->
-            <article class="skill-card skill-sql reveal">
-              <img
+                        <p class="skill-category">PROGRAMMING</p>
+                        <h3>Python</h3>
+                        <p> Data generation, processing, automation and pipeline development. </p>
+                        <span class="skill-level">DATA WORKFLOWS</span>
+                    </article>
+                    <!-- SQL -->
+                    <article class="skill-card skill-sql reveal">
+                        <img
                 class="skill-logo"
                 src="./src/images/logos/azuresqldatabase.svg"
                 alt="SQL database logo"
                 loading="lazy"
               />
-              <p class="skill-category">QUERY LANGUAGE</p>
-              <h3>SQL</h3>
-              <p>
-                Querying, transforming, validating and analysing structured
-                data.
-              </p>
-              <span class="skill-level">DATA ANALYSIS</span>
-            </article>
-
-            <!-- SNOWFLAKE -->
-            <article class="skill-card skill-snowflake reveal">
-              <img
+                        <p class="skill-category">QUERY LANGUAGE</p>
+                        <h3>SQL</h3>
+                        <p> Querying, transforming, validating and analysing structured data. </p>
+                        <span class="skill-level">DATA ANALYSIS</span>
+                    </article>
+                    <!-- SNOWFLAKE -->
+                    <article class="skill-card skill-snowflake reveal">
+                        <img
                 class="skill-logo"
                 src="./src/images/logos/snowflake.svg"
                 alt="Snowflake logo"
                 loading="lazy"
               />
-              <p class="skill-category">DATA PLATFORM</p>
-              <h3>Snowflake</h3>
-              <p>
-                Cloud data warehousing, stages, loading and analytical tables.
-              </p>
-              <span class="skill-level">WAREHOUSING</span>
-            </article>
-
-            <!-- AMAZON WEB SERVICES -->
-            <article class="skill-card skill-aws reveal">
-              <img
+                        <p class="skill-category">DATA PLATFORM</p>
+                        <h3>Snowflake</h3>
+                        <p> Cloud data warehousing, stages, loading and analytical tables. </p>
+                        <span class="skill-level">WAREHOUSING</span>
+                    </article>
+                    <!-- AMAZON WEB SERVICES -->
+                    <article class="skill-card skill-aws reveal">
+                        <img
                 class="skill-logo"
                 src="./src/images/logos/amazon-s3.svg"
                 alt="Amazon Web Services logo"
                 loading="lazy"
               />
-              <p class="skill-category">CLOUD</p>
-              <h3>Amazon Web Services</h3>
-              <p>Cloud storage and data movement using Amazon S3.</p>
-              <span class="skill-level">S3 STORAGE</span>
-            </article>
-
-            <!-- POWER BI -->
-            <article class="skill-card skill-powerbi reveal">
-              <img
+                        <p class="skill-category">CLOUD</p>
+                        <h3>Amazon Web Services</h3>
+                        <p>Cloud storage and data movement using Amazon S3.</p>
+                        <span class="skill-level">S3 STORAGE</span>
+                    </article>
+                    <!-- POWER BI -->
+                    <article class="skill-card skill-powerbi reveal">
+                        <img
                 class="skill-logo"
                 src="./src/images/logos/powerbi.svg"
                 alt="Power BI logo"
                 loading="lazy"
               />
-              <p class="skill-category">VISUALISATION</p>
-              <h3>Power BI</h3>
-              <p>
-                Developing skills in reporting, visualisation and communicating
-                insights.
-              </p>
-              <span class="skill-level">REPORTING</span>
-            </article>
-
-            <!-- GIT AND GITHUB -->
-            <article class="skill-card skill-git reveal">
-              <img
+                        <p class="skill-category">VISUALISATION</p>
+                        <h3>Power BI</h3>
+                        <p> Developing skills in reporting, visualisation and communicating insights. </p>
+                        <span class="skill-level">REPORTING</span>
+                    </article>
+                    <!-- GIT AND GITHUB -->
+                    <article class="skill-card skill-git reveal">
+                        <img
                 class="skill-logo"
                 src="./src/images/logos/git.svg"
                 alt="Git logo"
                 loading="lazy"
               />
-              <p class="skill-category">VERSION CONTROL</p>
-              <h3>Git &amp; GitHub</h3>
-              <p>
-                Version control, repositories, documentation and project
-                collaboration.
-              </p>
-              <span class="skill-level">REPOSITORIES</span>
-            </article>
-
-            <!-- JAVASCRIPT -->
-            <article class="skill-card skill-js reveal">
-              <img
+                        <p class="skill-category">VERSION CONTROL</p>
+                        <h3>Git &amp; GitHub</h3>
+                        <p> Version control, repositories, documentation and project collaboration. </p>
+                        <span class="skill-level">REPOSITORIES</span>
+                    </article>
+                    <!-- JAVASCRIPT -->
+                    <article class="skill-card skill-js reveal">
+                        <img
                 class="skill-logo"
                 src="./src/images/logos/javascript.svg"
                 alt="JavaScript logo"
                 loading="lazy"
               />
-              <p class="skill-category">DEVELOPMENT</p>
-              <h3>JavaScript</h3>
-              <p>Web fundamentals and interactive application development.</p>
-              <span class="skill-level">WEB APPLICATIONS</span>
-            </article>
-
-            <!-- BASH -->
-            <article class="skill-card skill-bash reveal">
-              <img
+                        <p class="skill-category">DEVELOPMENT</p>
+                        <h3>JavaScript</h3>
+                        <p>Web fundamentals and interactive application development.</p>
+                        <span class="skill-level">WEB APPLICATIONS</span>
+                    </article>
+                    <!-- BASH -->
+                    <article class="skill-card skill-bash reveal">
+                        <img
                 class="skill-logo"
                 src="./src/images/logos/gnubash.svg"
                 alt="Bash logo"
                 loading="lazy"
               />
-              <p class="skill-category">AUTOMATION</p>
-              <h3>Command Line</h3>
-              <p>
-                Working with terminals, development environments and automation
-                basics.
-              </p>
-              <span class="skill-level">BASH &amp; CLI</span>
-            </article>
-          </div>
-
-          <!-- TOOLS IN MY WORKFLOW -->
-          <div class="toolkit-strip reveal" aria-label="Tools and technologies">
-            <p class="toolkit-label">TOOLS IN MY WORKFLOW</p>
-
-            <div class="toolkit-items">
-              <span>
-                <img
-                  src="./src/images/logos/python.svg"
-                  alt=""
-                  loading="lazy"
-                />
-                Python
-              </span>
-
-              <span>
-                <img
-                  src="./src/images/logos/azuresqldatabase.svg"
-                  alt=""
-                  loading="lazy"
-                />
-                SQL
-              </span>
-
-              <span>
-                <img
-                  src="./src/images/logos/snowflake.svg"
-                  alt=""
-                  loading="lazy"
-                />
-                Snowflake
-              </span>
-
-              <span>
-                <img
-                  src="./src/images/logos/amazon-s3.svg"
-                  alt=""
-                  loading="lazy"
-                />
-                Amazon S3
-              </span>
-
-              <span>
-                <img
-                  src="./src/images/logos/powerbi.svg"
-                  alt=""
-                  loading="lazy"
-                />
-                Power BI
-              </span>
-
-              <span>
-                <img
-                  src="./src/images/logos/github.svg"
-                  alt=""
-                  loading="lazy"
-                />
-                GitHub
-              </span>
-
-              <span>
-                <img
-                  src="./src/images/logos/pandas.svg"
-                  alt=""
-                  loading="lazy"
-                />
-                Pandas
-              </span>
-
-              <span>
-                <img
-                  src="./src/images/logos/visualstudiocode.svg"
-                  alt=""
-                  loading="lazy"
-                />
-                VS Code
-              </span>
+                        <p class="skill-category">AUTOMATION</p>
+                        <h3>Command Line</h3>
+                        <p> Working with terminals, development environments and automation basics. </p>
+                        <span class="skill-level">BASH &amp; CLI</span>
+                    </article>
+                </div>
+                <!-- TOOLS IN MY WORKFLOW -->
+                <div class="toolkit-strip reveal" aria-label="Tools and technologies">
+                    <p class="toolkit-label">TOOLS IN MY WORKFLOW</p>
+                    <div class="toolkit-items">
+                        <span> <img src="./src/images/logos/python.svg" alt="" loading="lazy" /> Python </span>
+                        <span> <img src="./src/images/logos/azuresqldatabase.svg" alt="" loading="lazy" /> SQL </span>
+                        <span> <img src="./src/images/logos/snowflake.svg" alt="" loading="lazy" /> Snowflake </span>
+                        <span> <img src="./src/images/logos/amazon-s3.svg" alt="" loading="lazy" /> Amazon S3 </span>
+                        <span> <img src="./src/images/logos/powerbi.svg" alt="" loading="lazy" /> Power BI </span>
+                        <span> <img src="./src/images/logos/github.svg" alt="" loading="lazy" /> GitHub </span>
+                        <span> <img src="./src/images/logos/pandas.svg" alt="" loading="lazy" /> Pandas </span>
+                        <span> <img src="./src/images/logos/visualstudiocode.svg" alt="" loading="lazy" /> VS Code </span>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="projects">
-        <div class="container">
-          <div class="section-heading centered reveal">
-            <p class="eyebrow">SELECTED WORK</p>
-            <h2>Projects built to <span>solve problems.</span></h2>
-            <p>
-              Practical work that demonstrates my learning across data
-              engineering and software development.
-            </p>
-          </div>
-          <div class="projects-grid">
-            <article class="project-card project-featured reveal">
-              <div class="project-topline">
-                <span class="project-type">FLAGSHIP · DATA ENGINEERING</span
-                ><span class="project-index">01</span>
-              </div>
-              <div
-                class="project-visual pipeline-visual"
-                aria-label="Data pipeline architecture illustration"
-              >
-                <div class="pipeline-node">Python</div>
-                <span>→</span>
-                <div class="pipeline-node">ETL</div>
-                <span>→</span>
-                <div class="pipeline-node">AWS S3</div>
-                <span>→</span>
-                <div class="pipeline-node">Snowflake</div>
-              </div>
-              <h3>Money Transfer Data Engineering Platform</h3>
-              <p>
-                A practical, Mukuru-inspired data platform that generates
-                simulated transaction data, extracts and transforms records,
-                stores files in Amazon S3 and loads data into Snowflake for
-                analysis.
-              </p>
-              <ul class="project-points">
-                <li>Generated and processed 1,000 simulated transactions.</li>
-                <li>Built Python extraction and transformation steps.</li>
-                <li>
-                  Uploaded raw data to an S3 bucket and loaded it into
-                  Snowflake.
-                </li>
-                <li>
-                  Created analytical tables for transaction, country, channel
-                  and daily trends.
-                </li>
-              </ul>
-              <div class="tag-list">
-                <span>Python</span><span>SQL</span><span>AWS S3</span
-                ><span>Snowflake</span><span>ETL</span>
-              </div>
-              <a
-                class="project-link"
-                href="https://github.com/mbathathabangpaul-crypto/mukuru-money-transfer-data-platform"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View source on GitHub <span aria-hidden="true">↗</span></a
-              >
-            </article>
-            <article class="project-card reveal">
-              <div class="project-topline">
-                <span class="project-type">SOFTWARE DEVELOPMENT</span
-                ><span class="project-index">02</span>
-              </div>
-              <div class="project-visual code-visual">
-                <span>{ }</span><span>SQLite</span><span>→</span
-                ><span>Library system</span>
-              </div>
-              <h3>Library Management System</h3>
-              <p>
-                A Node.js, Express and SQLite application concept covering book
-                records, member management, borrowing, returns and library
-                workflows.
-              </p>
-              <div class="tag-list">
-                <span>Node.js</span><span>Express</span><span>SQLite</span
-                ><span>JavaScript</span>
-              </div>
-            </article>
-            <article class="project-card reveal">
-              <div class="project-topline">
-                <span class="project-type">DATA ANALYTICS</span
-                ><span class="project-index">03</span>
-              </div>
-              <div class="project-visual analytics-visual">
-                <span class="bar bar-one"></span
-                ><span class="bar bar-two"></span
-                ><span class="bar bar-three"></span
-                ><span class="bar bar-four"></span
-                ><span class="bar bar-five"></span>
-              </div>
-              <h3>Training Analytics ETL Pipeline</h3>
-              <p>
-                A learning project focused on extracting training data, applying
-                transformations and preparing structured datasets for analysis.
-              </p>
-              <div class="tag-list">
-                <span>Python</span><span>Pandas</span><span>ETL</span
-                ><span>Data Quality</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-muted" id="repositories">
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">GITHUB ACTIVITY</p>
-            <h2>Explore my <span>repositories.</span></h2>
-            <p>
-              Public repositories are fetched from GitHub when the page loads.
-            </p>
-          </div>
-          <div class="repo-grid" id="repos" aria-live="polite" aria-busy="true">
-            <p class="repo-message">Loading public repositories…</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="development">
-        <div class="container development-grid">
-          <div class="section-heading reveal">
-            <p class="eyebrow">CONTINUOUS DEVELOPMENT</p>
-            <h2>Learning with <span>purpose.</span></h2>
-            <p>
-              I believe strong engineering comes from consistent practice,
-              curiosity and a willingness to improve.
-            </p>
-          </div>
-          <div class="development-list reveal">
-            <div class="development-item">
-              <span class="development-icon">✓</span>
-              <div>
-                <h3>Software Engineering</h3>
-                <p>WeThinkCode · NQF Level 6 · Completed</p>
-              </div>
+        </section>
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-heading centered reveal">
+                    <p class="eyebrow">SELECTED WORK</p>
+                    <h2>Projects built to <span>solve problems.</span></h2>
+                    <p> Practical work that demonstrates my learning across data engineering and software development. </p>
+                </div>
+                <div class="projects-grid">
+                    <article class="project-card project-featured reveal"> <div class="project-topline"> <span class="project-type">FLAGSHIP · DATA ENGINEERING</span> > <span class="project-index">01</span> </div> <div class="project-visual pipeline-visual" aria-label="Data pipeline architecture illustration" > <div class="pipeline-node">Python</div> <span>→</span> <div class="pipeline-node">ETL</div> <span>→</span> <div class="pipeline-node">AWS S3</div> <span>→</span> <div class="pipeline-node">Snowflake</div> </div> <h3>Money Transfer Data Engineering Platform</h3> <p> A practical, Mukuru-inspired data platform that generates simulated transaction data, extracts and transforms records, stores files in Amazon S3 and loads data into Snowflake for analysis. </p> <ul class="project-points"> <li>Generated and processed 1,000 simulated transactions.</li> <li>Built Python extraction and transformation steps.</li> <li> Uploaded raw data to an S3 bucket and loaded it into Snowflake. </li> <li> Created analytical tables for transaction, country, channel and daily trends. </li> </ul> <div class="tag-list"> <span>Python</span> <span>SQL</span> <span>AWS S3</span> > <span>Snowflake</span> <span>ETL</span> </div> <a class="project-link" href="https://github.com/mbathathabangpaul-crypto/mukuru-money-transfer-data-platform" target="_blank" rel="noopener noreferrer" >View source on GitHub <span aria-hidden="true">↗</span></a> > </article>
+                    <article class="project-card reveal">
+                        <div class="project-topline"> <span class="project-type">SOFTWARE DEVELOPMENT</span> > <span class="project-index">02</span> </div>
+                        <div class="project-visual code-visual"> <span>{ }</span> <span>SQLite</span> <span>→</span> > <span>Library system</span> </div>
+                        <h3>Library Management System</h3>
+                        <p> A Node.js, Express and SQLite application concept covering book records, member management, borrowing, returns and library workflows. </p>
+                        <div class="tag-list"> <span>Node.js</span> <span>Express</span> <span>SQLite</span> > <span>JavaScript</span> </div>
+                    </article>
+                    <article class="project-card reveal">
+                        <div class="project-topline"> <span class="project-type">DATA ANALYTICS</span> > <span class="project-index">03</span> </div>
+                        <div class="project-visual analytics-visual">
+                            <span class="bar bar-one">
+                            </span
+                >
+                            <span class="bar bar-two">
+                            </span
+                >
+                            <span class="bar bar-three">
+                            </span
+                >
+                            <span class="bar bar-four">
+                            </span
+                >
+                            <span class="bar bar-five">
+                            </span>
+                        </div>
+                        <h3>Training Analytics ETL Pipeline</h3>
+                        <p> A learning project focused on extracting training data, applying transformations and preparing structured datasets for analysis. </p>
+                        <div class="tag-list"> <span>Python</span> <span>Pandas</span> <span>ETL</span> > <span>Data Quality</span> </div>
+                    </article>
+                </div>
             </div>
-            <div class="development-item">
-              <span class="development-icon">✓</span>
-              <div>
-                <h3>AI Certificate</h3>
-                <p>Completed in 2025</p>
-              </div>
+        </section>
+        <section class="section section-muted" id="repositories">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">GITHUB ACTIVITY</p>
+                    <h2>Explore my <span>repositories.</span></h2>
+                    <p> Public repositories are fetched from GitHub when the page loads. </p>
+                </div>
+                <div class="repo-grid" id="repos" aria-live="polite" aria-busy="true">
+                    <p class="repo-message">Loading public repositories…</p>
+                </div>
             </div>
-            <div class="development-item">
-              <span class="development-icon">↗</span>
-              <div>
-                <h3>Data Engineering Practice</h3>
-                <p>
-                  Continuing to develop Python, SQL, AWS, Snowflake and data
-                  pipeline skills.
-                </p>
-              </div>
+        </section>
+        <section class="section" id="development">
+            <div class="container development-grid">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">CONTINUOUS DEVELOPMENT</p>
+                    <h2>Learning with <span>purpose.</span></h2>
+                    <p> I believe strong engineering comes from consistent practice, curiosity and a willingness to improve. </p>
+                </div>
+                <div class="development-list reveal">
+                    <div class="development-item">
+                        <span class="development-icon">✓</span>
+                        <div>
+                            <h3>Software Engineering</h3>
+                            <p>WeThinkCode · NQF Level 6 · Completed</p>
+                        </div>
+                    </div>
+                    <div class="development-item">
+                        <span class="development-icon">✓</span>
+                        <div>
+                            <h3>AI Certificate</h3>
+                            <p>Completed in 2025</p>
+                        </div>
+                    </div>
+                    <div class="development-item">
+                        <span class="development-icon">↗</span>
+                        <div>
+                            <h3>Data Engineering Practice</h3>
+                            <p> Continuing to develop Python, SQL, AWS, Snowflake and data pipeline skills. </p>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-muted" id="credentials">
-        <div class="container">
-          <div class="section-heading centered reveal">
-            <p class="eyebrow">CREDENTIALS</p>
-
-            <h2>
-              Qualifications, certifications and
-              <span>verified achievements.</span>
-            </h2>
-
-            <p>
-              Academic records, professional certifications and formal
-              qualifications that support my journey into software engineering,
-              data engineering and lifelong learning.
-            </p>
-          </div>
-
-          <div class="credentials-grid">
-            <article class="credential-card reveal">
-              <span class="credential-icon"> 🤖 </span>
-
-              <div>
-                <p class="credential-type">CERTIFICATE</p>
-
-                <h3>Artificial Intelligence</h3>
-
-                <p>Completed in 2025</p>
-              </div>
-
-              <a
+        </section>
+        <section class="section section-muted" id="credentials">
+            <div class="container">
+                <div class="section-heading centered reveal">
+                    <p class="eyebrow">CREDENTIALS</p>
+                    <h2> Qualifications, certifications and <span>verified achievements.</span> </h2>
+                    <p> Academic records, professional certifications and formal qualifications that support my journey into software engineering, data engineering and lifelong learning. </p>
+                </div>
+                <div class="credentials-grid">
+                    <article class="credential-card reveal">
+                        <span class="credential-icon"> 🤖 </span>
+                        <div>
+                            <p class="credential-type">CERTIFICATE</p>
+                            <h3>Artificial Intelligence</h3>
+                            <p>Completed in 2025</p>
+                        </div>
+                        <a
                 class="credential-status"
                 href="./src/assets/certificates/AI_Certificate.pdf"
                 target="_blank"
-              >
-                View Certificate →
-              </a>
-            </article>
-
-            <article class="credential-card reveal">
-              <span class="credential-icon"> 🎓 </span>
-
-              <div>
-                <p class="credential-type">SCHOOL QUALIFICATION</p>
-
-                <h3>National Senior Certificate</h3>
-
-                <p>Grade 12 · Mathematics & Physical Sciences</p>
-              </div>
-
-              <a
+              > View Certificate → </a>
+                    </article>
+                    <article class="credential-card reveal">
+                        <span class="credential-icon"> 🎓 </span>
+                        <div>
+                            <p class="credential-type">SCHOOL QUALIFICATION</p>
+                            <h3>National Senior Certificate</h3>
+                            <p>Grade 12 · Mathematics & Physical Sciences</p>
+                        </div>
+                        <a
                 class="credential-status"
                 href="./src/assets/certificates/Matric_Certificate.pdf"
                 target="_blank"
-              >
-                View Certificate →
-              </a>
-            </article>
-
-            <article class="credential-card reveal">
-              <span class="credential-icon"> 🏛️ </span>
-
-              <div>
-                <p class="credential-type">ACADEMIC RECORD</p>
-
-                <h3>University of Pretoria</h3>
-
-                <p>Environmental Geology (2019 – 2023)</p>
-              </div>
-
-              <a
+              > View Certificate → </a>
+                    </article>
+                    <article class="credential-card reveal">
+                        <span class="credential-icon"> 🏛️ </span>
+                        <div>
+                            <p class="credential-type">ACADEMIC RECORD</p>
+                            <h3>University of Pretoria</h3>
+                            <p>Environmental Geology (2019 – 2023)</p>
+                        </div>
+                        <a
                 class="credential-status"
                 href="./src/assets/certificates/UP_ACAD_RCD 1.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open University of Pretoria Academic Record PDF"
-              >
-                View Record →
-              </a>
-            </article>
-
-            <article class="credential-card reveal">
-              <span class="credential-icon"> 📊 </span>
-
-              <div>
-                <p class="credential-type">PROFESSIONAL CERTIFICATE</p>
-
-                <h3>Data Engineering</h3>
-
-                <p>Coursera Professional Certificate</p>
-              </div>
-
-              <span class="credential-status"> Pending </span>
-            </article>
-
-            <article class="credential-card reveal">
-              <span class="credential-icon"> ☁️ </span>
-
-              <div>
-                <p class="credential-type">PROFESSIONAL CERTIFICATE</p>
-
-                <h3>Data Lakes</h3>
-
-                <p>Coursera Certificate</p>
-              </div>
-
-              <span class="credential-status"> Pending </span>
-            </article>
-
-            <article class="credential-card reveal">
-              <span class="credential-icon"> 💻 </span>
-
-              <div>
-                <p class="credential-type">NQF LEVEL 6</p>
-
-                <h3>WeThinkCode</h3>
-
-                <p>Software Engineering Graduate</p>
-              </div>
-
-              <a
+              > View Record → </a>
+                    </article>
+                    <article class="credential-card reveal">
+                        <span class="credential-icon"> 📊 </span>
+                        <div>
+                            <p class="credential-type">PROFESSIONAL CERTIFICATE</p>
+                            <h3>Data Engineering</h3>
+                            <p>Coursera Professional Certificate</p>
+                        </div>
+                        <span class="credential-status"> Pending </span>
+                    </article>
+                    <article class="credential-card reveal">
+                        <span class="credential-icon"> ☁️ </span>
+                        <div>
+                            <p class="credential-type">PROFESSIONAL CERTIFICATE</p>
+                            <h3>Data Lakes</h3>
+                            <p>Coursera Certificate</p>
+                        </div>
+                        <span class="credential-status"> Pending </span>
+                    </article>
+                    <article class="credential-card reveal">
+                        <span class="credential-icon"> 💻 </span>
+                        <div>
+                            <p class="credential-type">NQF LEVEL 6</p>
+                            <h3>WeThinkCode</h3>
+                            <p>Software Engineering Graduate</p>
+                        </div>
+                        <a
                 class="credential-status"
                 href="./src/assets/certificates/Software_Engineering_Certificate.pdf"
                 target="_blank"
-              >
-                View Certificate →
-              </a>
-            </article>
-          </div>
-
-          <p class="credentials-note">
-            Portfolio copies of qualifications, certificates and academic
-            records are provided for reference purposes. Sensitive information
-            has been removed where appropriate. Original documents can be made
-            available upon request for formal verification.
-          </p>
-        </div>
-      </section>
-
-      <section class="section contact-section" id="contact">
-        <div class="container contact-panel reveal">
-          <p class="eyebrow">08 / LET'S CONNECT</p>
-          <h2>Let's turn data into <span>something useful.</span></h2>
-          <p>
-            I’m interested in connecting with people in data engineering,
-            learning from experienced practitioners and exploring opportunities
-            to contribute and grow.
-          </p>
-          <div class="contact-actions">
-            <a
-              class="button button-primary"
-              href="https://github.com/mbathathabangpaul-crypto"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub profile ↗</a
-            ><a
-              class="button button-secondary"
-              href="https://www.linkedin.com/in/thabang-mbatha-805040273/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Connect on LinkedIn ↗</a
-            >
-          </div>
-        </div>
-      </section>
+              > View Certificate → </a>
+                    </article>
+                </div>
+                <p class="credentials-note"> Portfolio copies of qualifications, certificates and academic records are provided for reference purposes. Sensitive information has been removed where appropriate. Original documents can be made available upon request for formal verification. </p>
+            </div>
+        </section>
+        <section class="section contact-section" id="contact">
+            <div class="container contact-panel reveal">
+                <p class="eyebrow">08 / LET'S CONNECT</p>
+                <h2>Let's turn data into <span>something useful.</span></h2>
+                <p> I’m interested in connecting with people in data engineering, learning from experienced practitioners and exploring opportunities to contribute and grow. </p>
+                <div class="contact-actions"> <a class="button button-primary" href="https://github.com/mbathathabangpaul-crypto" target="_blank" rel="noopener noreferrer" >GitHub profile ↗</a> > <a class="button button-secondary" href="https://www.linkedin.com/in/thabang-mbatha-805040273/" target="_blank" rel="noopener noreferrer" >Connect on LinkedIn ↗</a> > </div>
+            </div>
+        </section>
     </main>
-
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <a class="brand" href="#home"
-          ><span class="brand-mark" aria-hidden="true">TM</span
-          ><span>Thabang Mbatha<span class="brand-dot">.</span></span></a
-        >
-        <p>Designed and built by Thabang Paul Mbatha.</p>
-        <p>© <span id="currentYear"></span></p>
-      </div>
+        <div class="container footer-inner">
+            <a class="brand" href="#home"
+            > <span class="brand-mark" aria-hidden="true">TM</span> > <span>Thabang Mbatha<span class="brand-dot">.</span></span> </a>
+            >
+            <p>Designed and built by Thabang Paul Mbatha.</p>
+            <p>© <span id="currentYear"></span></p>
+        </div>
     </footer>
-  </body>
+</body>
 </html>

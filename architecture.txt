@@ -1,0 +1,17 @@
+Your portfolio
+    |
+
+GitHub Pages · HTML · CSS · JavaScript
+    |
+Flask REST API
+    |
+Receives tracking events
+    |
+SQLite
+    |
+
+Stores engagement statistics
+    |
+Live analytics
+    |
+Visitor · CV download · Project views
