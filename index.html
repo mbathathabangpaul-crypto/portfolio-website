@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<hml lang="en" data-theme="dark">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,8 +44,10 @@
         <nav class="navbar container" aria-label="Main navigation">
             <!-- Brand identity linking back to the homepage -->
             <a class="brand" href="#home" aria-label="Thabang Mbatha home"
-          > <span class="brand-mark" aria-hidden="true">TM</span> > <span>Thabang Mbatha<span class="brand-dot">.</span></span> </a>
-            >
+          >
+                <span class="brand-mark" aria-hidden="true">TM</span>
+                <span>Thabang Mbatha<span class="brand-dot">.</span></span>
+            </a>
             <!-- Mobile navigation toggle.
          Controls the navigation panel and exposes its expanded state to assistive technology. -->
             <button
@@ -112,15 +114,25 @@
                     <!-- Brief professional introduction highlighting experience and interests -->
                     <p class="hero-description"> I work in data engineering at Mukuru and continue to strengthen my practical skills through hands-on projects involving Python, SQL, AWS, Snowflake and analytics. I enjoy turning raw data into reliable, useful information for business decisions. </p>
                     <!-- Primary actions for exploring projects, downloading the CV and viewing LinkedIn -->
-                    <div class="hero-actions"> <a class="button button-primary" href="#projects" >Explore my projects <span aria-hidden="true">↗</span></a> > <a class="button button-secondary" href="./src/assets/Thabang_Mbatha_CV.pdf" download >Download My CV <span aria-hidden="true">↓</span></a> > <a class="button button-secondary" href="https://www.linkedin.com/in/thabang-mbatha-805040273/" target="_blank" rel="noopener noreferrer" >LinkedIn <span aria-hidden="true">↗</span></a> > </div>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#projects" >Explore my projects <span aria-hidden="true">↗</span></a>
+                        <a class="button button-secondary" href="./src/assets/Thabang_Mbatha_CV.pdf" download >Download My CV <span aria-hidden="true">↓</span></a>
+                        <a class="button button-secondary" href="https://www.linkedin.com/in/thabang-mbatha-805040273/" target="_blank" rel="noopener noreferrer" >LinkedIn <span aria-hidden="true">↗</span></a>
+                    </div>
                     <!-- Key professional and technical highlights -->
                     <div class="hero-facts" aria-label="Professional highlights">
                         <div>
                             <strong>NQF Level 6</strong>
                             <span>Software Engineering</span>
                         </div>
-                        <div> <strong>1,000</strong> > <span>Simulated transactions processed</span> </div>
-                        <div> <strong>ETL · Pipelines</strong> > <span>Areas of technical focus</span> </div>
+                        <div>
+                            <strong>1,000</strong>
+                            <span>Simulated transactions processed</span>
+                        </div>
+                        <div>
+                            <strong>ETL · Pipelines</strong>
+                            <span>Areas of technical focus</span>
+                        </div>
                     </div>
                 </div>
                 <!-- Visual introduction featuring the portfolio owner's portrait -->
@@ -147,8 +159,20 @@
                         <span class="portrait-initials" aria-hidden="true">TM</span>
                     </div>
                     <!-- Decorative technical information cards -->
-                    <div class="floating-chip chip-top"> <span class="chip-icon">⌘</span> > <span > <b>Data pipelines</b> > <small>Extract · Transform · Load</small> </span > </div>
-                    <div class="floating-chip chip-bottom"> <span class="chip-icon chip-green">↗</span> > <span > <b>Always learning</b> > <small>Build · Test · Improve</small> </span > </div>
+                    <div class="floating-chip chip-top">
+                        <span class="chip-icon">⌘</span>
+                        <span >
+                            <b>Data pipelines</b>
+                            <small>Extract · Transform · Load</small>
+                        </span >
+                    </div>
+                    <div class="floating-chip chip-bottom">
+                        <span class="chip-icon chip-green">↗</span>
+                        <span >
+                            <b>Always learning</b>
+                            <small>Build · Test · Improve</small>
+                        </span >
+                    </div>
                     <!-- Visual caption reinforcing the portfolio's technical theme -->
                     <div class="visual-caption"> DATA ENGINEERING <span>IN PRACTICE</span> </div>
                 </div>
@@ -172,7 +196,7 @@
             <div class="container">
                 <!-- Section heading and professional positioning -->
                 <div class="section-heading centered reveal">
-                    <p class="eyebrow">03 / TECHNICAL TOOLKIT</p>
+                    <p class="eyebrow">TECHNICAL TOOLKIT</p>
                     <h2>Tools I use to <span>build and learn.</span></h2>
                     <p> A practical toolkit that I continue to develop through hands-on projects and study. </p>
                 </div>
@@ -306,35 +330,82 @@
                     <p> Practical work that demonstrates my learning across data engineering and software development. </p>
                 </div>
                 <div class="projects-grid">
-                    <article class="project-card project-featured reveal"> <div class="project-topline"> <span class="project-type">FLAGSHIP · DATA ENGINEERING</span> > <span class="project-index">01</span> </div> <div class="project-visual pipeline-visual" aria-label="Data pipeline architecture illustration" > <div class="pipeline-node">Python</div> <span>→</span> <div class="pipeline-node">ETL</div> <span>→</span> <div class="pipeline-node">AWS S3</div> <span>→</span> <div class="pipeline-node">Snowflake</div> </div> <h3>Money Transfer Data Engineering Platform</h3> <p> A practical, Mukuru-inspired data platform that generates simulated transaction data, extracts and transforms records, stores files in Amazon S3 and loads data into Snowflake for analysis. </p> <ul class="project-points"> <li>Generated and processed 1,000 simulated transactions.</li> <li>Built Python extraction and transformation steps.</li> <li> Uploaded raw data to an S3 bucket and loaded it into Snowflake. </li> <li> Created analytical tables for transaction, country, channel and daily trends. </li> </ul> <div class="tag-list"> <span>Python</span> <span>SQL</span> <span>AWS S3</span> > <span>Snowflake</span> <span>ETL</span> </div> <a class="project-link" href="https://github.com/mbathathabangpaul-crypto/mukuru-money-transfer-data-platform" target="_blank" rel="noopener noreferrer" >View source on GitHub <span aria-hidden="true">↗</span></a> > </article>
-                    <article class="project-card reveal">
-                        <div class="project-topline"> <span class="project-type">SOFTWARE DEVELOPMENT</span> > <span class="project-index">02</span> </div>
-                        <div class="project-visual code-visual"> <span>{ }</span> <span>SQLite</span> <span>→</span> > <span>Library system</span> </div>
-                        <h3>Library Management System</h3>
-                        <p> A Node.js, Express and SQLite application concept covering book records, member management, borrowing, returns and library workflows. </p>
-                        <div class="tag-list"> <span>Node.js</span> <span>Express</span> <span>SQLite</span> > <span>JavaScript</span> </div>
+                    <article class="project-card project-featured reveal">
+                        <div class="project-topline">
+                            <span class="project-type">FLAGSHIP · DATA ENGINEERING</span>
+                            <span class="project-index">01</span>
+                        </div>
+                        <div class="project-visual pipeline-visual" aria-label="Data pipeline architecture illustration" >
+                            <div class="pipeline-node">Python</div>
+                            <span>→</span>
+                            <div class="pipeline-node">ETL</div>
+                            <span>→</span>
+                            <div class="pipeline-node">AWS S3</div>
+                            <span>→</span>
+                            <div class="pipeline-node">Snowflake</div>
+                        </div>
+                        <h3>Money Transfer Data Engineering Platform</h3>
+                        <p> A practical, Mukuru-inspired data platform that generates simulated transaction data, extracts and transforms records, stores files in Amazon S3 and loads data into Snowflake for analysis. </p>
+                        <ul class="project-points">
+                            <li>Generated and processed 1,000 simulated transactions.</li>
+                            <li>Built Python extraction and transformation steps.</li>
+                            <li> Uploaded raw data to an S3 bucket and loaded it into Snowflake. </li>
+                            <li> Created analytical tables for transaction, country, channel and daily trends. </li>
+                        </ul>
+                        <div class="tag-list">
+                            <span>Python</span>
+                            <span>SQL</span>
+                            <span>AWS S3</span>
+                            <span>Snowflake</span>
+                            <span>ETL</span>
+                        </div>
+                        <a class="project-link" href="https://github.com/mbathathabangpaul-crypto/mukuru-money-transfer-data-platform" target="_blank" rel="noopener noreferrer" >View source on GitHub <span aria-hidden="true">↗</span></a>
                     </article>
                     <article class="project-card reveal">
-                        <div class="project-topline"> <span class="project-type">DATA ANALYTICS</span> > <span class="project-index">03</span> </div>
+                        <div class="project-topline">
+                            <span class="project-type">SOFTWARE DEVELOPMENT</span>
+                            <span class="project-index">02</span>
+                        </div>
+                        <div class="project-visual code-visual">
+                            <span>{ }</span>
+                            <span>SQLite</span>
+                            <span>→</span>
+                            <span>Library system</span>
+                        </div>
+                        <h3>Library Management System</h3>
+                        <p> A Node.js, Express and SQLite application concept covering book records, member management, borrowing, returns and library workflows. </p>
+                        <div class="tag-list">
+                            <span>Node.js</span>
+                            <span>Express</span>
+                            <span>SQLite</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </article>
+                    <article class="project-card reveal">
+                        <div class="project-topline">
+                            <span class="project-type">DATA ANALYTICS</span>
+                            <span class="project-index">03</span>
+                        </div>
                         <div class="project-visual analytics-visual">
                             <span class="bar bar-one">
-                            </span
-                >
+                            </span>
                             <span class="bar bar-two">
-                            </span
-                >
+                            </span>
                             <span class="bar bar-three">
-                            </span
-                >
+                            </span>
                             <span class="bar bar-four">
-                            </span
-                >
+                            </span>
                             <span class="bar bar-five">
                             </span>
                         </div>
                         <h3>Training Analytics ETL Pipeline</h3>
                         <p> A learning project focused on extracting training data, applying transformations and preparing structured datasets for analysis. </p>
-                        <div class="tag-list"> <span>Python</span> <span>Pandas</span> <span>ETL</span> > <span>Data Quality</span> </div>
+                        <div class="tag-list">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>ETL</span>
+                            <span>Data Quality</span>
+                        </div>
                     </article>
                 </div>
             </div>
@@ -469,18 +540,22 @@
         </section>
         <section class="section contact-section" id="contact">
             <div class="container contact-panel reveal">
-                <p class="eyebrow">08 / LET'S CONNECT</p>
+                <p class="eyebrow">LET'S CONNECT</p>
                 <h2>Let's turn data into <span>something useful.</span></h2>
                 <p> I’m interested in connecting with people in data engineering, learning from experienced practitioners and exploring opportunities to contribute and grow. </p>
-                <div class="contact-actions"> <a class="button button-primary" href="https://github.com/mbathathabangpaul-crypto" target="_blank" rel="noopener noreferrer" >GitHub profile ↗</a> > <a class="button button-secondary" href="https://www.linkedin.com/in/thabang-mbatha-805040273/" target="_blank" rel="noopener noreferrer" >Connect on LinkedIn ↗</a> > </div>
+                <div class="contact-actions">
+                    <a class="button button-primary" href="https://github.com/mbathathabangpaul-crypto" target="_blank" rel="noopener noreferrer" >GitHub profile ↗</a>
+                    <a class="button button-secondary" href="https://www.linkedin.com/in/thabang-mbatha-805040273/" target="_blank" rel="noopener noreferrer" >Connect on LinkedIn ↗</a>
+                </div>
             </div>
         </section>
     </main>
     <footer class="site-footer">
         <div class="container footer-inner">
-            <a class="brand" href="#home"
-            > <span class="brand-mark" aria-hidden="true">TM</span> > <span>Thabang Mbatha<span class="brand-dot">.</span></span> </a>
-            >
+            <a class="brand" href="#home" >
+                <span class="brand-mark" aria-hidden="true">TM</span>
+                <span>Thabang Mbatha<span class="brand-dot">.</span></span>
+            </a>
             <p>Designed and built by Thabang Paul Mbatha.</p>
             <p>© <span id="currentYear"></span></p>
         </div>
