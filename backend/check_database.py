@@ -1,13 +1,35 @@
+
+from pathlib import Path
 import sqlite3
 
-connection = sqlite3.connect("backend/database.db")
-cursor = connection.cursor()
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE = BASE_DIR / "database.db"
 
-cursor.execute("SELECT * FROM portfolio_stats")
+conn = sqlite3.connect(DATABASE)
+conn.row_factory = sqlite3.Row
 
-results = cursor.fetchall()
+print("\n========== PORTFOLIO STATISTICS ==========")
 
-print("Portfolio Statistics:")
-print(results)
+stats = conn.execute("""
+    SELECT *
+    FROM portfolio_stats
+""").fetchall()
 
-connection.close()
+for row in stats:
+    for key in row.keys():
+        print(f"{key}: {row[key]}")
+
+print("\n========== ANALYTICS EVENTS ==========")
+
+events = conn.execute("""
+    SELECT *
+    FROM analytics_events
+    ORDER BY id DESC
+""").fetchall()
+
+for event in events:
+    print(dict(event))
+
+conn.close()
+
+print("\n========== INSPECTION COMPLETE ==========")

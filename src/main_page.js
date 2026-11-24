@@ -230,6 +230,88 @@ document.addEventListener("DOMContentLoaded", () => {
     return message;
   }
 
+  // ------------------------------------------
+  // PORTFOLIO ANALYTICS
+  // ------------------------------------------
+
+  const ANALYTICS_API_URL = "http://127.0.0.1:5000";
+
+  function getVisitorId() {
+    const storageKey = "portfolio-visitor-id";
+
+    try {
+      let visitorId = localStorage.getItem(storageKey);
+
+      if (!visitorId) {
+        visitorId = window.crypto?.randomUUID
+          ? window.crypto.randomUUID()
+          : `visitor-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+        localStorage.setItem(storageKey, visitorId);
+      }
+
+      return visitorId;
+    } catch (error) {
+      return `visitor-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    }
+  }
+
+  const visitorId = getVisitorId();
+
+  async function sendAnalyticsEvent(eventType, projectName = null) {
+    try {
+      const response = await fetch(`${ANALYTICS_API_URL}/api/events`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          event_type: eventType,
+          visitor_id: visitorId,
+          page_path: window.location.pathname,
+          project_name: projectName,
+        }),
+        keepalive: true,
+      });
+
+      if (!response.ok) {
+        throw new Error(`Analytics API returned ${response.status}`);
+      }
+
+      console.info(`Analytics event recorded: ${eventType}`);
+    } catch (error) {
+      console.warn("Analytics event could not be recorded:", error);
+    }
+  }
+
+  // Record a portfolio visit.
+  sendAnalyticsEvent("page_view");
+
+  // Record CV downloads.
+  const cvDownloadLink = document.querySelector(
+    'a[href*="Thabang_Mbatha_CV.pdf"]',
+  );
+
+  cvDownloadLink?.addEventListener("click", () => {
+    sendAnalyticsEvent("cv_download");
+  });
+
+  // Record project interactions.
+  document.querySelectorAll(".project-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      const heading = card.querySelector("h3");
+      const projectName = heading?.textContent.trim();
+
+      if (projectName) {
+        sendAnalyticsEvent("project_view", projectName);
+      }
+    });
+  });
+
+  // ------------------------------------------
+  // EXISTING PORTFOLIO FUNCTIONS
+  // ------------------------------------------
+
   loadRepositories();
   if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 });

@@ -1,39 +1,171 @@
 
-from flask import Flask, jsonify
+from pathlib import Path
 import sqlite3
+
+from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
-DATABASE = "backend/database.db"
+# Always locate the database relative to this Python file.
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE = BASE_DIR / "database.db"
+
+ALLOWED_ORIGINS = {
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+    "http://127.0.0.1:5000",
+    "http://localhost:5000",
+    "https://mbathathabangpaul-crypto.github.io",
+}
+
+
+def get_connection():
+    connection = sqlite3.connect(DATABASE)
+    connection.row_factory = sqlite3.Row
+    return connection
+
+
+@app.after_request
+def add_cors_headers(response):
+    origin = request.headers.get("Origin")
+
+    if origin in ALLOWED_ORIGINS:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Vary"] = "Origin"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+
+    return response
 
 
 @app.route("/api/stats", methods=["GET"])
 def stats():
-
-    conn = sqlite3.connect(DATABASE)
-    cursor = conn.cursor()
+    connection = get_connection()
 
     try:
-        cursor.execute("""
+        row = connection.execute("""
             SELECT
                 total_visitors,
                 cv_downloads,
                 project_views
             FROM portfolio_stats
             WHERE id = 1
-        """)
+        """).fetchone()
 
-        row = cursor.fetchone()
+        if row is None:
+            return jsonify({"error": "Statistics record not found"}), 404
 
         return jsonify({
-            "total_visitors": row[0],
-            "cv_downloads": row[1],
-            "project_views": row[2]
+            "total_visitors": row["total_visitors"],
+            "cv_downloads": row["cv_downloads"],
+            "project_views": row["project_views"]
         })
 
     finally:
-        conn.close()
+        connection.close()
+
+
+@app.route("/api/events", methods=["POST", "OPTIONS"])
+def record_event():
+    if request.method == "OPTIONS":
+        return "", 204
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid JSON data"}), 400
+
+    event_type = data.get("event_type")
+    visitor_id = data.get("visitor_id")
+    page_path = data.get("page_path")
+    project_name = data.get("project_name")
+
+    allowed_events = {
+        "page_view",
+        "cv_download",
+        "project_view"
+    }
+
+    if event_type not in allowed_events:
+        return jsonify({"error": "Invalid event type"}), 400
+
+    if not isinstance(visitor_id, str) or not visitor_id.strip():
+        return jsonify({"error": "A visitor ID is required"}), 400
+
+    if event_type == "project_view" and (
+        not isinstance(project_name, str) or not project_name.strip()
+    ):
+        return jsonify({"error": "A project name is required"}), 400
+
+    connection = get_connection()
+
+    try:
+        cursor = connection.cursor()
+
+        # Count each visitor only once, but retain every page-view event.
+        new_visitor = False
+
+        if event_type == "page_view":
+            existing = cursor.execute("""
+                SELECT 1
+                FROM analytics_events
+                WHERE event_type = 'page_view'
+                AND visitor_id = ?
+                LIMIT 1
+            """, (visitor_id,)).fetchone()
+
+            new_visitor = existing is None
+
+        cursor.execute("""
+            INSERT INTO analytics_events (
+                event_type,
+                visitor_id,
+                page_path,
+                project_name
+            )
+            VALUES (?, ?, ?, ?)
+        """, (event_type, visitor_id, page_path, project_name))
+
+        if new_visitor:
+            cursor.execute("""
+                UPDATE portfolio_stats
+                SET total_visitors = total_visitors + 1
+                WHERE id = 1
+            """)
+
+        elif event_type == "cv_download":
+            cursor.execute("""
+                UPDATE portfolio_stats
+                SET cv_downloads = cv_downloads + 1
+                WHERE id = 1
+            """)
+
+        elif event_type == "project_view":
+            cursor.execute("""
+                UPDATE portfolio_stats
+                SET project_views = project_views + 1
+                WHERE id = 1
+            """)
+
+        connection.commit()
+
+        return jsonify({
+            "message": "Analytics event recorded successfully",
+            "event_type": event_type
+        }), 201
+
+    except sqlite3.Error:
+        connection.rollback()
+        app.logger.exception("Unable to record analytics event")
+        return jsonify({"error": "Database operation failed"}), 500
+
+    finally:
+        connection.close()
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        host="127.0.0.1",
+        port=5000,
+        debug=True
+    )
