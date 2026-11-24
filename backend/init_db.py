@@ -1,8 +1,10 @@
 
 #Database initialisation
+from pathlib import Path
 import sqlite3
 
-DATABASE = "backend/database.db"
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE = BASE_DIR / "database.db"
 
 
 def initialize_database():
