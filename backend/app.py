@@ -2,9 +2,9 @@
 
 from pathlib import Path
 import sqlite3
-
+from datetime import datetime, timezone
 from flask import Flask, jsonify, request
-import backend.app as portfolio_app
+
 
 app = Flask(__name__)
 
@@ -271,7 +271,7 @@ def analytics():
 
         from datetime import datetime, timedelta
 
-        today = datetime.utcnow().date()
+        today = datetime.now(timezone.utc).date()
         daily_data = []
 
         for offset in range(days - 1, -1, -1):
