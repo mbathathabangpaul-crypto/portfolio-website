@@ -1,4 +1,5 @@
 
+#Database initialisation
 import sqlite3
 
 DATABASE = "backend/database.db"

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="noindex, nofollow" />
+        <title>Portfolio Analytics | Thabang Mbatha</title>
+        <link rel="stylesheet" href="./src/dashboard.css" />
+        <script src="./src/dashboard.js" defer></script>
+    </head>
+    <body>
+        <main class="dashboard">
+            <header class="dashboard-header">
+                <div>
+                    <p class="eyebrow">ADMINISTRATION</p>
+                    <h1>Portfolio Analytics</h1>
+                    <p class="subtitle"> Monitor your portfolio performance and visitor engagement. </p>
+                </div>
+                <div class="header-actions">
+                    <span class="status-indicator"> <span class="status-dot"></span> Analytics API </span>
+                    <button id="refreshButton" class="refresh-button"> Refresh data </button>
+                </div>
+            </header>
+            <section class="overview-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Your portfolio performance at a glance.</p>
+                    </div>
+                    <span id="lastUpdated">Waiting for data...</span>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span class="stat-label">Total Visitors</span>
+                        <h3 id="totalVisitors">--</h3>
+                        <p>Unique recorded visitors</p>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Project Views</span>
+                        <h3 id="projectViews">--</h3>
+                        <p>Recorded project interactions</p>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">CV Downloads</span>
+                        <h3 id="cvDownloads">--</h3>
+                        <p>Recorded CV downloads</p>
+                    </article>
+                </div>
+            </section>
+            <section class="activity-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Analytics Status</h2>
+                        <p>Connection to your Flask analytics backend.</p>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div>
+                        <span class="stat-label">Backend connection</span>
+                        <h3 id="apiStatus">Checking connection...</h3>
+                        <p id="apiMessage">Retrieving portfolio statistics.</p>
+                    </div>
+                    <span id="connectionIndicator" class="connection-indicator"> ... </span>
+                </div>
+            </section>
+            <footer class="dashboard-footer">
+                <p> Portfolio Analytics System <span id="currentYear"></span> &copy; Thabang Paul Mbatha </p>
+            </footer>
+        </main>
+    </body>
+</html>

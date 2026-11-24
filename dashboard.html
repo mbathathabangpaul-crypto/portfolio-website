@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="noindex, nofollow" />
+        <title>Portfolio Analytics | Thabang Mbatha</title>
+        <link rel="stylesheet" href="./src/dashboard.css" />
+        <script src="./src/dashboard.js" defer></script>
+    </head>
+    <body>
+        <main class="dashboard">
+            <header class="dashboard-header">
+                <div>
+                    <p class="eyebrow">ADMINISTRATION</p>
+<!doctype html>
+                    <html lang="en" data-theme="dark">
+                        <head>
+                            <meta charset="UTF-8" />
+                            <meta
+                name="viewport"
+                content="width=device-width, initial-scale=1.0"
+              />
+                            <meta name="robots" content="noindex, nofollow" />
+                            <meta name="theme-color" content="#080d18" />
+                            <title>Analytics Dashboard | Thabang Paul Mbatha</title>
+                            <link rel="stylesheet" href="./src/dashboard.css" />
+                            <script src="./src/dashboard.js" defer></script>
+                        </head>
+                        <body>
+                            <main class="dashboard">
+                                <!-- HEADER -->
+                                <header class="dashboard-header">
+                                    <div class="header-brand">
+                                        <div class="brand-icon">TM</div>
+                                        <div>
+                                            <p class="eyebrow">DATA INTELLIGENCE PLATFORM</p>
+                                            <h1> Analytics Overview<span class="title-dot">.</span> </h1>
+                                            <p class="subtitle"> Welcome back. Here's what's happening with your portfolio. </p>
+                                        </div>
+                                    </div>
+                                    <div class="header-actions">
+                                        <span class="status-indicator"> <span class="status-dot"></span> Analytics API </span>
+                                        <button id="refreshButton" class="refresh-button"> <span class="refresh-icon">↻</span> Refresh data </button>
+                                    </div>
+                                </header>
+                                <!-- OVERVIEW -->
+                                <section class="overview-section">
+                                    <div class="section-heading">
+                                        <div>
+                                            <p class="section-eyebrow">PERFORMANCE</p>
+                                            <h2>Portfolio Overview</h2>
+                                            <p>Your portfolio performance at a glance.</p>
+                                        </div>
+                                        <span id="lastUpdated">Waiting for data...</span>
+                                    </div>
+                                    <div class="stats-grid">
+                                        <article class="stat-card visitors-card">
+                                            <div class="stat-top">
+                                                <span class="stat-label">Total Visitors</span>
+                                                <span class="stat-icon">◉</span>
+                                            </div>
+                                            <h3 id="totalVisitors">--</h3>
+                                            <p>Unique recorded visitors</p>
+                                            <div class="card-accent">
+                                            </div>
+                                        </article>
+                                        <article class="stat-card projects-card">
+                                            <div class="stat-top">
+                                                <span class="stat-label">Project Views</span>
+                                                <span class="stat-icon">▦</span>
+                                            </div>
+                                            <h3 id="projectViews">--</h3>
+                                            <p>Recorded project interactions</p>
+                                            <div class="card-accent">
+                                            </div>
+                                        </article>
+                                        <article class="stat-card downloads-card">
+                                            <div class="stat-top">
+                                                <span class="stat-label">CV Downloads</span>
+                                                <span class="stat-icon">⇩</span>
+                                            </div>
+                                            <h3 id="cvDownloads">--</h3>
+                                            <p>Recorded CV downloads</p>
+                                            <div class="card-accent">
+                                            </div>
+                                        </article>
+                                    </div>
+                                </section>
+                                <!-- SEVEN DAY ANALYTICS -->
+                                <section class="trend-section">
+                                    <div class="section-heading">
+                                        <div>
+                                            <p class="section-eyebrow">TRAFFIC INSIGHTS</p>
+                                            <h2>Seven-Day Activity</h2>
+                                            <p> Understand how visitors interact with your portfolio. </p>
+                                        </div>
+                                        <span class="period-badge">LAST 7 DAYS</span>
+                                    </div>
+                                    <div class="analytics-grid">
+                                        <!-- MAIN CHART -->
+                                        <article class="chart-card">
+                                            <div class="chart-header">
+                                                <div>
+                                                    <span class="stat-label">Page Views</span>
+                                                    <h3 id="weeklyPageViews">--</h3>
+                                                    <p>Total recorded page views</p>
+                                                </div>
+                                                <span class="chart-icon">⌁</span>
+                                            </div>
+                                            <div
+                        id="trendChart"
+                        class="trend-chart"
+                        role="img"
+                        aria-label="Daily page views over the last seven days"
+                      >
+                                                <p class="chart-loading">Loading activity data...</p>
+                                            </div>
+                                            <div class="chart-legend"> <span class="legend-dot"></span> Page views </div>
+                                        </article>
+                                        <!-- ENGAGEMENT -->
+                                        <article class="engagement-card">
+                                            <div>
+                                                <p class="section-eyebrow">ENGAGEMENT</p>
+                                                <h3>Activity Summary</h3>
+                                            </div>
+                                            <div class="engagement-item">
+                                                <span class="engagement-icon blue">◉</span>
+                                                <div>
+                                                    <span>Unique visitors</span>
+                                                    <strong id="weeklyVisitors">--</strong>
+                                                </div>
+                                            </div>
+                                            <div class="engagement-item">
+                                                <span class="engagement-icon purple">▦</span>
+                                                <div>
+                                                    <span>Project views</span>
+                                                    <strong id="weeklyProjects">--</strong>
+                                                </div>
+                                            </div>
+                                            <div class="engagement-item">
+                                                <span class="engagement-icon green">⇩</span>
+                                                <div>
+                                                    <span>CV downloads</span>
+                                                    <strong id="weeklyDownloads">--</strong>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    </div>
+                                </section>
+                                <!-- DAILY ACTIVITY -->
+                                <section class="daily-section">
+                                    <div class="section-heading">
+                                        <div>
+                                            <p class="section-eyebrow">DETAILED REPORT</p>
+                                            <h2>Daily Activity</h2>
+                                            <p>A breakdown of your portfolio engagement.</p>
+                                        </div>
+                                    </div>
+                                    <div class="daily-card">
+                                        <div class="daily-table-wrapper">
+                                            <table class="daily-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Date</th>
+                                                        <th>Page Views</th>
+                                                        <th>Visitors</th>
+                                                        <th>Projects</th>
+                                                        <th>CV Downloads</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="dailyActivity">
+                                                    <tr>
+                                                        <td colspan="5" class="table-message"> Loading daily activity... </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </section>
+                                <!-- API STATUS -->
+                                <section class="activity-section">
+                                    <div class="section-heading">
+                                        <div>
+                                            <p class="section-eyebrow">SYSTEM HEALTH</p>
+                                            <h2>Backend Connection</h2>
+                                            <p>Monitor your analytics infrastructure.</p>
+                                        </div>
+                                    </div>
+                                    <div class="activity-card">
+                                        <div class="status-content">
+                                            <span class="stat-label">FLASK ANALYTICS API</span>
+                                            <h3 id="apiStatus">Checking connection...</h3>
+                                            <p id="apiMessage">Retrieving portfolio analytics.</p>
+                                        </div>
+                                        <span id="connectionIndicator" class="connection-indicator"> Checking... </span>
+                                    </div>
+                                </section>
+                                <!-- FOOTER -->
+                                <footer class="dashboard-footer">
+                                    <p> Portfolio Intelligence System <span id="currentYear"></span> &copy; Thabang Paul Mbatha </p>
+                                    <span>BUILT WITH DATA & PURPOSE.</span>
+                                </footer>
+                            </main>
+                        </body>
+                    </html>
+                    <h1>Portfolio Analytics</h1>
+                    <p class="subtitle"> Monitor your portfolio performance and visitor engagement. </p>
+                </div>
+                <div class="header-actions">
+                    <span class="status-indicator"> <span class="status-dot"></span> Analytics API </span>
+                    <button id="refreshButton" class="refresh-button"> Refresh data </button>
+                </div>
+            </header>
+            <section class="overview-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Your portfolio performance at a glance.</p>
+                    </div>
+                    <span id="lastUpdated">Waiting for data...</span>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span class="stat-label">Total Visitors</span>
+                        <h3 id="totalVisitors">--</h3>
+                        <p>Unique recorded visitors</p>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Project Views</span>
+                        <h3 id="projectViews">--</h3>
+                        <p>Recorded project interactions</p>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">CV Downloads</span>
+                        <h3 id="cvDownloads">--</h3>
+                        <p>Recorded CV downloads</p>
+                    </article>
+                </div>
+            </section>
+            <section class="activity-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Analytics Status</h2>
+                        <p>Connection to your Flask analytics backend.</p>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <div>
+                        <span class="stat-label">Backend connection</span>
+                        <h3 id="apiStatus">Checking connection...</h3>
+                        <p id="apiMessage">Retrieving portfolio statistics.</p>
+                    </div>
+                    <span id="connectionIndicator" class="connection-indicator"> ... </span>
+                </div>
+            </section>
+            <footer class="dashboard-footer">
+                <p> Portfolio Analytics System <span id="currentYear"></span> &copy; Thabang Paul Mbatha </p>
+            </footer>
+        </main>
+    </body>
+</html>

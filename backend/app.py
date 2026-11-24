@@ -1,3 +1,4 @@
+#This section contains Flask API
 
 from pathlib import Path
 import sqlite3
@@ -161,6 +162,111 @@ def record_event():
 
     finally:
         connection.close()
+
+@app.route("/api/analytics", methods=["GET"])
+def analytics():
+    # Number of days to retrieve (7, 30 or 90).
+    try:
+        days = int(request.args.get("days", 7))
+    except (ValueError, TypeError):
+        return jsonify({"error": "Invalid days parameter"}), 400
+
+    if days not in (7, 30, 90):
+        return jsonify({"error": "Days must be 7, 30 or 90"}), 400
+
+    connection = get_connection()
+
+    try:
+        cursor = connection.cursor()
+
+        # Retrieve daily activity from the existing database.
+        rows = cursor.execute("""
+            SELECT
+                date(created_at) AS activity_date,
+
+                COUNT(
+                    CASE WHEN event_type = 'page_view'
+                    THEN 1 END
+                ) AS page_views,
+
+                COUNT(
+                    DISTINCT CASE WHEN event_type = 'page_view'
+                    THEN visitor_id END
+                ) AS unique_visitors,
+
+                COUNT(
+                    CASE WHEN event_type = 'project_view'
+                    THEN 1 END
+                ) AS project_views,
+
+                COUNT(
+                    CASE WHEN event_type = 'cv_download'
+                    THEN 1 END
+                ) AS cv_downloads
+
+            FROM analytics_events
+
+            WHERE date(created_at) >= date('now', ?)
+              AND date(created_at) <= date('now')
+
+            GROUP BY date(created_at)
+            ORDER BY activity_date ASC
+
+        """, (f"-{days - 1} days",)).fetchall()
+
+        # Include dates with zero activity.
+        activity = {
+            row["activity_date"]: {
+                "page_views": row["page_views"],
+                "unique_visitors": row["unique_visitors"],
+                "project_views": row["project_views"],
+                "cv_downloads": row["cv_downloads"]
+            }
+            for row in rows
+        }
+
+        from datetime import datetime, timedelta
+
+        today = datetime.utcnow().date()
+        daily_data = []
+
+        for offset in range(days - 1, -1, -1):
+            current_date = today - timedelta(days=offset)
+            date_key = current_date.isoformat()
+
+            daily_data.append({
+                "date": date_key,
+                "page_views": activity.get(
+                    date_key, {}
+                ).get("page_views", 0),
+
+                "unique_visitors": activity.get(
+                    date_key, {}
+                ).get("unique_visitors", 0),
+
+                "project_views": activity.get(
+                    date_key, {}
+                ).get("project_views", 0),
+
+                "cv_downloads": activity.get(
+                    date_key, {}
+                ).get("cv_downloads", 0)
+            })
+
+        return jsonify({
+            "period_days": days,
+            "daily_activity": daily_data
+        })
+
+    except sqlite3.Error:
+        app.logger.exception("Unable to retrieve analytics")
+        return jsonify({
+            "error": "Unable to retrieve analytics data"
+        }), 500
+
+    finally:
+        connection.close()
+
 
 
 if __name__ == "__main__":
