@@ -268,7 +268,10 @@ document.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify({
           event_type: eventType,
           visitor_id: visitorId,
-          page_path: window.location.pathname,
+          page_path:
+            window.location.protocol === "file:"
+              ? "/"
+              : window.location.pathname,
           project_name: projectName,
         }),
         keepalive: true,

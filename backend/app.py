@@ -4,6 +4,7 @@ from pathlib import Path
 import sqlite3
 
 from flask import Flask, jsonify, request
+import backend.app as portfolio_app
 
 app = Flask(__name__)
 
@@ -159,6 +160,49 @@ def record_event():
         connection.rollback()
         app.logger.exception("Unable to record analytics event")
         return jsonify({"error": "Database operation failed"}), 500
+
+    finally:
+        connection.close()
+
+@app.route("/api/recent-events", methods=["GET"])
+def recent_events():
+    try:
+        limit = int(request.args.get("limit", 20))
+        limit = max(1, min(limit, 50))
+    except (ValueError, TypeError):
+        return jsonify({"error": "Invalid limit"}), 400
+
+    connection = get_connection()
+
+    try:
+        rows = connection.execute("""
+            SELECT
+                event_type,
+                page_path,
+                project_name,
+                created_at
+            FROM analytics_events
+            ORDER BY created_at DESC, rowid DESC
+            LIMIT ?
+        """, (limit,)).fetchall()
+
+        events = [
+            {
+                "event_type": row["event_type"],
+                "page_path": row["page_path"],
+                "project_name": row["project_name"],
+                "created_at": row["created_at"]
+            }
+            for row in rows
+        ]
+
+        return jsonify({"events": events})
+
+    except sqlite3.Error:
+        app.logger.exception("Unable to retrieve recent events")
+        return jsonify({
+            "error": "Unable to retrieve recent events"
+        }), 500
 
     finally:
         connection.close()
