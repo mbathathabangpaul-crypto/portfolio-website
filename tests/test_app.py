@@ -230,3 +230,66 @@ def test_options_request(client):
     response = client.options("/api/events")
 
     assert response.status_code == 204
+
+
+def test_get_stats_handles_database_error(client, monkeypatch):
+    def failing_connection():
+        raise sqlite3.OperationalError("Database unavailable")
+
+    monkeypatch.setattr(
+        portfolio_app,
+        "get_connection",
+        failing_connection
+    )
+
+    response = client.get("/api/stats")
+
+    assert response.status_code == 500
+
+
+def test_events_reject_json_list(client):
+    response = client.post(
+        "/api/events",
+        json=["page_view", "visitor-1"]
+    )
+
+    assert response.status_code == 400
+
+    assert response.get_json()["error"] == "Invalid JSON data"
+    
+    
+def test_empty_visitor_id_is_rejected(client):
+    response = client.post(
+        "/api/events",
+        json={
+            "event_type": "page_view",
+            "visitor_id": "   "
+        }
+    )
+
+    assert response.status_code == 400
+
+    assert response.get_json()["error"] == "A visitor ID is required"
+
+
+def test_record_event_handles_database_connection_error(client, monkeypatch):
+    def failing_connection():
+        raise sqlite3.OperationalError("Database unavailable")
+
+    monkeypatch.setattr(
+        portfolio_app,
+        "get_connection",
+        failing_connection
+    )
+
+    response = client.post(
+        "/api/events",
+        json={
+            "event_type": "page_view",
+            "visitor_id": "visitor-1"
+        }
+    )
+
+    assert response.status_code == 500
+
+    assert response.get_json()["error"] == "Database operation failed"
