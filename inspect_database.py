@@ -1,25 +1,23 @@
 import sqlite3
 
-database = "backend/database.db"
+connection = sqlite3.connect("backend/database.db")
 
-connection = sqlite3.connect(database)
-
-print("DATABASE TABLES")
+print("===== DATABASE TABLES =====")
 
 tables = connection.execute(
-    "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
+    "SELECT name FROM sqlite_master WHERE type='table'"
 ).fetchall()
 
 for table in tables:
-    table_name = table[0]
+    print(table[0])
 
-    print(f"\nTABLE: {table_name}")
+print("\n===== DATABASE INDEXES =====")
 
-    columns = connection.execute(
-        f"PRAGMA table_info({table_name})"
-    ).fetchall()
+indexes = connection.execute(
+    "SELECT name, tbl_name FROM sqlite_master WHERE type='index'"
+).fetchall()
 
-    for column in columns:
-        print(column)
+for index in indexes:
+    print(index)
 
 connection.close()
