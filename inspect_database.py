@@ -1,23 +1,45 @@
-import sqlite3
+﻿import sqlite3
 
-connection = sqlite3.connect("backend/database.db")
+database = "backups/database-before-deployment-20261127-185335.db"
 
-print("===== DATABASE TABLES =====")
+connection = sqlite3.connect(database)
 
-tables = connection.execute(
-    "SELECT name FROM sqlite_master WHERE type='table'"
-).fetchall()
+print("\n===== DATABASE TABLES AND STRUCTURES =====")
 
-for table in tables:
-    print(table[0])
+tables = connection.execute("""
+    SELECT name, sql
+    FROM sqlite_master
+    WHERE type = 'table'
+    ORDER BY name
+""").fetchall()
 
-print("\n===== DATABASE INDEXES =====")
+for name, sql in tables:
+    print(f"\nTABLE: {name}")
+    print(sql)
 
-indexes = connection.execute(
-    "SELECT name, tbl_name FROM sqlite_master WHERE type='index'"
-).fetchall()
+    columns = connection.execute(
+        f'PRAGMA table_info("{name}")'
+    ).fetchall()
+
+    for column in columns:
+        print("COLUMN:", column)
+
+print("\n===== INDEXES =====")
+
+indexes = connection.execute("""
+    SELECT name, tbl_name, sql
+    FROM sqlite_master
+    WHERE type = 'index'
+    ORDER BY tbl_name, name
+""").fetchall()
 
 for index in indexes:
     print(index)
+
+print("\n===== FOREIGN KEY CHECK =====")
+
+print(connection.execute(
+    "PRAGMA foreign_key_check"
+).fetchall())
 
 connection.close()

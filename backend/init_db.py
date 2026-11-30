@@ -1,10 +1,15 @@
 
 #Database initialisation
+import os
 from pathlib import Path
 import sqlite3
 
+# Use the Render persistent disk when DATABASE_PATH is configured.
+# Otherwise, use the local database during development.
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE = BASE_DIR / "database.db"
+DATABASE = Path(
+    os.getenv("DATABASE_PATH", str(BASE_DIR / "database.db"))
+)
 
 
 def initialize_database():
@@ -49,6 +54,17 @@ def initialize_database():
                 page_path TEXT,
                 project_name TEXT,
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+        # Track unique visitors and returning visits
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS analytics_visitors (
+                visitor_id TEXT PRIMARY KEY,
+                first_seen TEXT NOT NULL,
+                last_seen TEXT NOT NULL,
+                total_visits INTEGER NOT NULL DEFAULT 1
+                    CHECK (total_visits >= 1)
             )
         """)
 

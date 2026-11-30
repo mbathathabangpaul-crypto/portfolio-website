@@ -10,55 +10,30 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 import backend.app as portfolio_app
+import backend.init_db as database_initializer
+
 
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
-    """Create an isolated test database for every test."""
+    """Create an isolated test database using the production schema."""
 
     db_path = tmp_path / "test.db"
 
-    connection = sqlite3.connect(db_path)
-    cursor = connection.cursor()
+    # Redirect database initialization to the temporary database.
+    monkeypatch.setattr(database_initializer, "DATABASE", db_path)
 
-    cursor.execute("""
-        CREATE TABLE portfolio_stats (
-            id INTEGER PRIMARY KEY,
-            total_visitors INTEGER DEFAULT 0,
-            cv_downloads INTEGER DEFAULT 0,
-            project_views INTEGER DEFAULT 0
-        )
-    """)
-
-    cursor.execute("""
-        CREATE TABLE analytics_events (
-            event_type TEXT NOT NULL,
-            visitor_id TEXT NOT NULL,
-            page_path TEXT,
-            project_name TEXT,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-    """)
-
-    cursor.execute("""
-        INSERT INTO portfolio_stats (
-            id,
-            total_visitors,
-            cv_downloads,
-            project_views
-        )
-        VALUES (1, 0, 0, 0)
-    """)
-
-    connection.commit()
-    connection.close()
-
+    # Redirect the Flask application to the same database.
     monkeypatch.setattr(portfolio_app, "DATABASE", db_path)
+
+    # Create all production tables, indexes and initial records.
+    database_initializer.initialize_database()
 
     portfolio_app.app.config["TESTING"] = True
 
     with portfolio_app.app.test_client() as test_client:
         yield test_client
+
 
 
 def test_get_stats(client):
@@ -293,3 +268,95 @@ def test_record_event_handles_database_connection_error(client, monkeypatch):
     assert response.status_code == 500
 
     assert response.get_json()["error"] == "Database operation failed"
+
+def test_visitor_profile_is_created(client):
+    """A first page visit creates a dedicated visitor record."""
+
+    response = client.post(
+        "/api/events",
+        json={
+            "event_type": "page_view",
+            "visitor_id": "visitor-profile-1",
+            "page_path": "/"
+        }
+    )
+
+    assert response.status_code == 201
+
+    connection = sqlite3.connect(portfolio_app.DATABASE)
+
+    visitor = connection.execute("""
+        SELECT visitor_id, first_seen, last_seen, total_visits
+        FROM analytics_visitors
+        WHERE visitor_id = ?
+    """, ("visitor-profile-1",)).fetchone()
+
+    connection.close()
+
+    assert visitor is not None
+    assert visitor[0] == "visitor-profile-1"
+    assert visitor[1] is not None
+    assert visitor[2] is not None
+    assert visitor[3] == 1
+
+
+def test_returning_visitor_updates_visit_count(client):
+    """Returning visits update the visitor profile without duplicating it."""
+
+    payload = {
+        "event_type": "page_view",
+        "visitor_id": "returning-visitor",
+        "page_path": "/"
+    }
+
+    first = client.post("/api/events", json=payload)
+    second = client.post("/api/events", json=payload)
+
+    assert first.status_code == 201
+    assert second.status_code == 201
+
+    connection = sqlite3.connect(portfolio_app.DATABASE)
+
+    visitor = connection.execute("""
+        SELECT total_visits
+        FROM analytics_visitors
+        WHERE visitor_id = ?
+    """, ("returning-visitor",)).fetchone()
+
+    connection.close()
+
+    stats = client.get("/api/stats").get_json()
+
+    assert visitor is not None
+    assert visitor[0] == 2
+    assert stats["total_visitors"] == 1
+
+
+def test_cv_download_does_not_create_visitor_profile(client):
+    """A CV download increments its counter without creating a page visitor."""
+
+    response = client.post(
+        "/api/events",
+        json={
+            "event_type": "cv_download",
+            "visitor_id": "cv-visitor"
+        }
+    )
+
+    assert response.status_code == 201
+
+    stats = client.get("/api/stats").get_json()
+
+    connection = sqlite3.connect(portfolio_app.DATABASE)
+
+    visitor = connection.execute("""
+        SELECT visitor_id
+        FROM analytics_visitors
+        WHERE visitor_id = ?
+    """, ("cv-visitor",)).fetchone()
+
+    connection.close()
+
+    assert stats["cv_downloads"] == 1
+    assert stats["total_visitors"] == 0
+    assert visitor is None

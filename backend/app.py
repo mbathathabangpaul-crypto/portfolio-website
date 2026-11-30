@@ -1,6 +1,7 @@
 ﻿
 # This section contains the Flask API.
 
+import os
 from pathlib import Path
 import sqlite3
 from datetime import datetime, timezone, timedelta
@@ -10,9 +11,12 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
-# Always locate the database relative to this Python file.
+# Use DATABASE_PATH when configured; otherwise use the local database.
+
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE = BASE_DIR / "database.db"
+DATABASE = Path(
+    os.getenv("DATABASE_PATH", str(BASE_DIR / "database.db"))
+)
 
 ALLOWED_ORIGINS = {
     "http://127.0.0.1:5500",
@@ -122,20 +126,20 @@ def record_event():
 
         cursor = connection.cursor()
 
-        # Count each visitor only once, but retain every page-view event.
+        # Check whether this visitor has been recorded before.
         new_visitor = False
 
         if event_type == "page_view":
             existing = cursor.execute("""
                 SELECT 1
-                FROM analytics_events
-                WHERE event_type = 'page_view'
-                AND visitor_id = ?
+                FROM analytics_visitors
+                WHERE visitor_id = ?
                 LIMIT 1
             """, (visitor_id,)).fetchone()
 
             new_visitor = existing is None
 
+        # Preserve every analytics event.
         cursor.execute("""
             INSERT INTO analytics_events (
                 event_type,
@@ -146,6 +150,23 @@ def record_event():
             VALUES (?, ?, ?, ?)
         """, (event_type, visitor_id, page_path, project_name))
 
+        # Maintain dedicated visitor records.
+        if event_type == "page_view":
+            cursor.execute("""
+                INSERT INTO analytics_visitors (
+                    visitor_id,
+                    first_seen,
+                    last_seen,
+                    total_visits
+                )
+                VALUES (?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 1)
+                ON CONFLICT(visitor_id)
+                DO UPDATE SET
+                    last_seen = CURRENT_TIMESTAMP,
+                    total_visits = analytics_visitors.total_visits + 1
+            """, (visitor_id,))
+
+                # Update unique visitor statistics independently.
         if new_visitor:
             cursor.execute("""
                 UPDATE portfolio_stats
@@ -153,14 +174,15 @@ def record_event():
                 WHERE id = 1
             """)
 
-        elif event_type == "cv_download":
+        # Update event-specific statistics independently.
+        if event_type == "cv_download":
             cursor.execute("""
                 UPDATE portfolio_stats
                 SET cv_downloads = cv_downloads + 1
                 WHERE id = 1
             """)
 
-        elif event_type == "project_view":
+        if event_type == "project_view":
             cursor.execute("""
                 UPDATE portfolio_stats
                 SET project_views = project_views + 1

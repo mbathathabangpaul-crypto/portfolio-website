@@ -1,31 +1,42 @@
+
 import sqlite3
 from pathlib import Path
-from datetime import datetime
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+# Locate the database
+database_path = Path("backend/database.db")
 
-DATABASE = BASE_DIR / "backend" / "database.db"
-BACKUP_DIR = BASE_DIR / "backups"
+if not database_path.exists():
+    print("ERROR: Database file not found!")
+    raise SystemExit(1)
 
-BACKUP_DIR.mkdir(exist_ok=True)
+connection = sqlite3.connect(database_path)
+cursor = connection.cursor()
 
-timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+print("\n===== EXISTING DATABASE TABLES =====")
 
-BACKUP_FILE = BACKUP_DIR / f"database_backup_{timestamp}.db"
+cursor.execute("""
+    SELECT name
+    FROM sqlite_master
+    WHERE type = 'table'
+    ORDER BY name
+""")
 
-source = sqlite3.connect(DATABASE)
-destination = sqlite3.connect(BACKUP_FILE)
+for table in cursor.fetchall():
+    print(table[0])
 
-try:
-    source.backup(destination)
+print("\n===== EXISTING INDEXES =====")
 
-    result = destination.execute(
-        "PRAGMA integrity_check"
-    ).fetchone()
+cursor.execute("""
+    SELECT name, tbl_name
+    FROM sqlite_master
+    WHERE type = 'index'
+    AND sql IS NOT NULL
+    ORDER BY name
+""")
 
-    print("Backup created:", BACKUP_FILE)
-    print("Integrity check:", result[0])
+for index in cursor.fetchall():
+    print(f"Index: {index[0]} | Table: {index[1]}")
 
-finally:
-    destination.close()
-    source.close()
+connection.close()
+
+print("\n===== DATABASE INSPECTION COMPLETE =====")

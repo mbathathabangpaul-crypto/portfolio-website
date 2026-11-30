@@ -32,3 +32,22 @@ backups/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Python cache directories
+**/__pycache__/
+
+# Backup files
+*.bak
+*.before_*
+backup/
+backups/
+
+# Local databases and exports
+*.db
+*.sqlite
+*.sqlite3
+
+# Development and temporary files
+*.log
+.DS_Store
+Thumbs.db
